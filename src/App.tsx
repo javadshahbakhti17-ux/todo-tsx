@@ -1,6 +1,7 @@
 import { useState } from "react";
 import image from "./images/black-wing-logo-design-sleek-white-background-symbolizing-freedom-speed-agility-stylized-wings-perfect-434277789.webp";
 
+
 type Todo = {
   id: number;
   text: string;
@@ -11,7 +12,7 @@ export default function App() {
   const [text, setText] = useState<string>("");
   const [todos, setTodos] = useState<Todo[]>([]);
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
-  const [editId, setEditId] = useState<number | null>(null);
+  const [editId, setEditId] = useState< number | null >(null);
   const [editText, setEditText] = useState("");
 
   const checkboxes: number[] = [];
@@ -111,8 +112,8 @@ export default function App() {
         {/* SIDEBAR */}
         <div className="lg:w-1/5">
           <ol type="1">
-            {checkboxes.map((num) => (
-              <li key={num} className="flex items-center gap-2 mt-3.5">
+            {checkboxes.map((num , index) => (
+              <li key={index} className="flex items-center gap-2 mt-3.5">
                 <input
                   type="checkbox"
                   onChange={(e) => handleCheckboxChange(num, e.target.checked)}
@@ -201,6 +202,11 @@ export default function App() {
                       type="text"
                       value={editText}
                       onChange={(e) => setEditText(e.target.value)}
+                      onKeyDown={(e) => {
+                        if(e.key === "Enter") {
+                           saveEdit(todo.id);
+                        }
+                      }}
                       className="border px-2 py-1 text-black"
                     />
                   ) : (
